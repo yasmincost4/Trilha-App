@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Trilhaativa — Atividades em Visconde de Mauá</title>
+<meta name="description" content="Yoga, trilhas, dança e massagem na natureza de Visconde de Mauá, com um único saldo de créditos.">
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2D4A35">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+
+<!-- iOS -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Trilhaativa">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --verde-mata: #2D4A35;
+    --verde-claro: #4A7C59;
+    --verde-musgo: #7A9E7E;
+    --creme-pedra: #F0EBE1;
+    --areia: #E8DFD0;
+    --terra: #8B6E52;
+    --agua: #6B9FAF;
+    --branco-neblina: #FAFAF7;
+    --texto: #1C2B20;
+    --texto-suave: #5A6B5E;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--branco-neblina);
+    color: var(--texto);
+    min-height: 100vh;
+    padding-bottom: 78px; /* espaço pra barra inferior */
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250, 250, 247, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(45, 74, 53, 0.1);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--verde-mata);
+    letter-spacing: -0.5px;
+  }
+
+  .logo span {
+    color: var(--verde-musgo);
+    font-style: italic;
+  }
+
+  .creditos-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--verde-mata);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .creditos-badge:hover { background: var(--verde-claro); }
+
+  .creditos-badge .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  /* Views */
+  .view { display: none; }
+  .view.ativa { display: block; }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 380px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 48px 24px 40px;
+    overflow: hidden;
+    background: var(--verde-mata);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 70% 30%, rgba(107, 159, 175, 0.25) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 80%, rgba(74, 124, 89, 0.3) 0%, transparent 50%),
+      linear-gradient(160deg, #1C3A22 0%, #2D4A35 40%, #3D5E45 100%);
+  }
+
+  .neblina {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 120px;
+    background: linear-gradient(to top, rgba(250,250,247,0.15) 0%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .montanha {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 160px;
+    pointer-events: none;
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 480px; }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--verde-musgo);
+    margin-bottom: 12px;
+  }
+
+  .hero-titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 7vw, 52px);
+    line-height: 1.1;
+    color: var(--creme-pedra);
+    margin-bottom: 16px;
+  }
+
+  .hero-titulo em { color: var(--agua); font-style: italic; }
+
+  .hero-sub {
+    font-size: 15px;
+    color: rgba(240, 235, 225, 0.7);
+    line-height: 1.6;
+    margin-bottom: 28px;
+    font-weight: 300;
+  }
+
+  .hero-busca { display: flex; gap: 10px; max-width: 420px; }
+
+  .hero-busca input {
+    flex: 1;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.1);
+    color: white;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+    backdrop-filter: blur(8px);
+  }
+
+  .hero-busca input::placeholder { color: rgba(255,255,255,0.4); }
+  .hero-busca input:focus { border-color: rgba(255,255,255,0.4); background: rgba(255,255,255,0.15); }
+
+  .btn-buscar {
+    padding: 12px 20px;
+    background: var(--agua);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .btn-buscar:hover { background: #5a8f9f; transform: translateY(-1px); }
+
+  /* FILTROS */
+  .filtros {
+    padding: 20px 24px 0;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .filtros::-webkit-scrollbar { display: none; }
+
+  .filtro-tag {
+    flex-shrink: 0;
+    padding: 7px 14px;
+    border-radius: 20px;
+    border: 1.5px solid var(--areia);
+    background: white;
+    color: var(--texto-suave);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .filtro-tag:hover, .filtro-tag.ativo {
+    background: var(--verde-mata);
+    color: white;
+    border-color: var(--verde-mata);
+  }
+
+  /* SEÇÃO */
+  .secao { padding: 28px 24px; }
+
+  .secao-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+  }
+
+  .secao-titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--verde-mata);
+  }
+
+  .secao-contagem {
+    font-size: 13px;
+    color: var(--verde-musgo);
+    font-weight: 500;
+  }
+
+  .secao-sub {
+    font-size: 13px;
+    color: var(--texto-suave);
+    margin: 2px 0 18px;
+  }
+
+  /* GRID DE AULAS */
+  .aulas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .aula-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+
+  .aula-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(45,74,53,0.12);
+  }
+
+  .aula-img {
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .aula-img-yoga { background: linear-gradient(135deg, #E8F4EC, #C8E6D0); }
+  .aula-img-trilha { background: linear-gradient(135deg, #E8F0E8, #C0D8C0); }
+  .aula-img-cachoeira { background: linear-gradient(135deg, #E0EEF5, #B8D8E8); }
+  .aula-img-danca { background: linear-gradient(135deg, #F5EDE0, #E8D5B8); }
+  .aula-img-massagem { background: linear-gradient(135deg, #EDE8F5, #D5C8E8); }
+  .aula-img-natacao { background: linear-gradient(135deg, #E0F0F5, #B0D5E5); }
+
+  /* CENAS ILUSTRADAS (e encaixe de foto) */
+  .aula-img .cena { position: absolute; inset: 0; }
+  .aula-img .cena svg { width: 100%; height: 100%; display: block; }
+  .aula-img .cena-foto {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+  .chip-emoji {
+    position: absolute;
+    left: 10px; bottom: 10px;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(4px);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    z-index: 2;
+  }
+
+  /* HERO — camadas de cena e foto */
+  .hero-cena { position: absolute; inset: 0; }
+  .hero-cena svg { width: 100%; height: 100%; display: block; }
+  .hero-foto {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, rgba(28,58,34,0.5) 0%, rgba(28,58,34,0.3) 45%, rgba(20,32,24,0.82) 100%);
+  }
+
+  .aula-badge {
+    position: absolute;
+    top: 10px; right: 10px;
+    background: var(--verde-mata);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 10px;
+    letter-spacing: 0.5px;
+  }
+  .aula-badge.popular { background: var(--terra); }
+
+  .aula-info { padding: 14px 16px 16px; }
+
+  .aula-categoria {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--verde-musgo);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .aula-nome {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: var(--verde-mata);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+
+  .aula-professor {
+    font-size: 12px;
+    color: var(--texto-suave);
+    margin-bottom: 10px;
+  }
+
+  .aula-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .aula-detalhes { display: flex; gap: 10px; }
+
+  .detalhe {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: var(--texto-suave);
+  }
+
+  .aula-creditos {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--creme-pedra);
+    padding: 5px 10px;
+    border-radius: 8px;
+  }
+
+  .creditos-valor {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--verde-mata);
+  }
+
+  .creditos-label { font-size: 10px; color: var(--verde-musgo); font-weight: 500; }
+
+  /* ESTADO VAZIO */
+  .vazio {
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--texto-suave);
+  }
+  .vazio-icone { font-size: 44px; margin-bottom: 12px; }
+  .vazio h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--verde-mata);
+    margin-bottom: 6px;
+  }
+  .vazio p { font-size: 13px; line-height: 1.5; max-width: 280px; margin: 0 auto 16px; }
+  .vazio button {
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: none;
+    background: var(--verde-mata);
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .vazio button:hover { background: var(--verde-claro); }
+
+  /* CARD DE RESERVA */
+  .reserva-card {
+    background: white;
+    border: 1px solid rgba(0,0,0,0.06);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 12px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .reserva-emoji {
+    width: 52px; height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+
+  .reserva-corpo { flex: 1; min-width: 0; }
+  .reserva-nome {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: var(--verde-mata);
+    margin-bottom: 2px;
+  }
+  .reserva-detalhe { font-size: 12px; color: var(--texto-suave); line-height: 1.4; }
+  .reserva-tag {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 11px;
+    background: var(--creme-pedra);
+    color: var(--verde-mata);
+    padding: 3px 8px;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+  .btn-cancelar-reserva {
+    flex-shrink: 0;
+    background: transparent;
+    border: 1.5px solid var(--areia);
+    color: var(--texto-suave);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+  .btn-cancelar-reserva:hover {
+    border-color: #c0392b;
+    color: #c0392b;
+    background: #fdf2f0;
+  }
+
+  /* COMPRAR CRÉDITOS */
+  .creditos-intro {
+    font-size: 13px;
+    color: var(--texto-suave);
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+
+  .creditos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px;
+  }
+
+  .credito-plano {
+    border: 2px solid var(--areia);
+    border-radius: 16px;
+    padding: 20px;
+    background: white;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .credito-plano:hover {
+    border-color: var(--verde-claro);
+    box-shadow: 0 6px 20px rgba(45,74,53,0.1);
+  }
+
+  .credito-plano.destaque {
+    border-color: var(--verde-mata);
+    background: var(--verde-mata);
+    color: white;
+  }
+
+  .plano-popular {
+    position: absolute;
+    top: -10px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--terra);
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 10px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  .plano-creditos {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 600;
+    color: var(--verde-mata);
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+  .credito-plano.destaque .plano-creditos { color: white; }
+
+  .plano-creditos-label {
+    font-size: 12px;
+    color: var(--texto-suave);
+    margin-bottom: 14px;
+  }
+  .credito-plano.destaque .plano-creditos-label { color: rgba(255,255,255,0.7); }
+
+  .plano-exemplos {
+    font-size: 11px;
+    color: var(--texto-suave);
+    line-height: 1.7;
+    margin-bottom: 16px;
+    border-top: 1px solid var(--areia);
+    padding-top: 12px;
+  }
+  .credito-plano.destaque .plano-exemplos {
+    color: rgba(255,255,255,0.75);
+    border-color: rgba(255,255,255,0.2);
+  }
+  .plano-exemplo-item::before { content: '→ '; color: var(--verde-musgo); }
+  .credito-plano.destaque .plano-exemplo-item::before { color: var(--agua); }
+
+  .plano-preco {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--verde-mata);
+    margin-bottom: 2px;
+  }
+  .credito-plano.destaque .plano-preco { color: white; }
+
+  .plano-preco-detalhe { font-size: 11px; color: var(--verde-musgo); }
+  .credito-plano.destaque .plano-preco-detalhe { color: rgba(255,255,255,0.6); }
+
+  .btn-comprar {
+    display: block;
+    width: 100%;
+    margin-top: 14px;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1.5px solid var(--verde-mata);
+    background: transparent;
+    color: var(--verde-mata);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+  .btn-comprar:hover { background: var(--verde-mata); color: white; }
+
+  .credito-plano.destaque .btn-comprar {
+    background: white;
+    color: var(--verde-mata);
+    border-color: white;
+  }
+  .credito-plano.destaque .btn-comprar:hover { background: var(--creme-pedra); }
+
+  /* NOTA TURISTA */
+  .nota-turista {
+    margin: 24px 24px 0;
+    background: linear-gradient(135deg, var(--agua), var(--verde-claro));
+    border-radius: 16px;
+    padding: 20px 22px;
+    color: white;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .nota-icone { font-size: 28px; flex-shrink: 0; }
+  .nota-texto h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+  .nota-texto p { font-size: 13px; opacity: 0.88; line-height: 1.5; }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(28, 43, 32, 0.6);
+    z-index: 300;
+    align-items: flex-end;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.aberto { display: flex; }
+
+  .modal {
+    background: white;
+    border-radius: 24px 24px 0 0;
+    padding: 28px 24px 40px;
+    width: 100%;
+    max-width: 520px;
+    animation: slideUp 0.3s ease;
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .modal-handle {
+    width: 36px; height: 4px;
+    background: var(--areia);
+    border-radius: 2px;
+    margin: 0 auto 20px;
+  }
+
+  .modal-titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--verde-mata);
+    margin-bottom: 6px;
+  }
+
+  .modal-sub {
+    font-size: 13px;
+    color: var(--texto-suave);
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+
+  .modal-aula-info {
+    background: var(--creme-pedra);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .modal-aula-nome {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: var(--verde-mata);
+  }
+  .modal-aula-detalhe { font-size: 12px; color: var(--texto-suave); margin-top: 2px; }
+
+  .modal-creditos-uso {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--verde-mata);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .saldo-atual {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-top: 1px solid var(--areia);
+    border-bottom: 1px solid var(--areia);
+    margin-bottom: 20px;
+  }
+  .saldo-label { font-size: 13px; color: var(--texto-suave); }
+  .saldo-valor {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--verde-mata);
+    font-weight: 600;
+    text-align: right;
+  }
+  .saldo-apos { font-size: 12px; color: var(--texto-suave); text-align: right; margin-top: 4px; }
+  .saldo-apos.insuficiente { color: #c0392b; font-weight: 600; }
+
+  .btn-confirmar {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: var(--verde-mata);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s;
+    margin-bottom: 10px;
+  }
+  .btn-confirmar:hover { background: var(--verde-claro); }
+  .btn-confirmar:disabled { background: var(--areia); color: var(--texto-suave); cursor: not-allowed; }
+
+  .btn-cancelar {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    color: var(--texto-suave);
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  /* BARRA INFERIOR */
+  .tabbar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 150;
+    background: rgba(250, 250, 247, 0.95);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(45, 74, 53, 0.12);
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+  }
+
+  .tab-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 6px 0;
+    cursor: pointer;
+    color: var(--texto-suave);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .tab-btn .icone { font-size: 20px; line-height: 1; }
+  .tab-btn.ativo { color: var(--verde-mata); }
+  .tab-btn .contador {
+    position: absolute;
+    top: 2px;
+    left: calc(50% + 6px);
+    background: var(--terra);
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    min-width: 15px;
+    height: 15px;
+    padding: 0 4px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* TOAST */
+  #toast {
+    position: fixed;
+    left: 50%;
+    bottom: 90px;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--verde-mata);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 8px 24px rgba(28,43,32,0.3);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s, transform 0.25s;
+    z-index: 400;
+    max-width: 88%;
+    text-align: center;
+  }
+  #toast.mostra { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* BOTÃO INSTALAR */
+  .instalar-pill {
+    position: fixed;
+    right: 16px;
+    bottom: 90px;
+    z-index: 200;
+    background: var(--verde-mata);
+    color: white;
+    border: none;
+    border-radius: 24px;
+    padding: 12px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    box-shadow: 0 8px 24px rgba(28,43,32,0.3);
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    gap: 8px;
+  }
+  .instalar-pill.mostra { display: inline-flex; }
+  .instalar-pill:hover { background: var(--verde-claro); }
+
+  .passos-instalar {
+    background: var(--creme-pedra);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--texto);
+  }
+  .passos-instalar strong { color: var(--verde-mata); }
+
+  footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+    color: var(--texto-suave);
+    border-top: 1px solid var(--areia);
+    margin-top: 8px;
+  }
+  footer em { font-style: italic; color: var(--verde-musgo); }
+
+  @media (max-width: 480px) {
+    .aulas-grid { grid-template-columns: 1fr 1fr; }
+    .creditos-grid { grid-template-columns: 1fr; }
+    .hero { min-height: 340px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.001s !important; transition-duration: 0.05s !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Gradientes compartilhados pelas cenas ilustradas -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="skyDia" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C9E2EA"/><stop offset="1" stop-color="#EAF3EE"/>
+    </linearGradient>
+    <linearGradient id="skyAmanhecer" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6D9B0"/><stop offset="1" stop-color="#E9F0E6"/>
+    </linearGradient>
+    <linearGradient id="skyNoite" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#34406A"/><stop offset="1" stop-color="#5E6E97"/>
+    </linearGradient>
+    <linearGradient id="aguaGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6FA6B6"/><stop offset="1" stop-color="#3F7C57"/>
+    </linearGradient>
+    <linearGradient id="cachoeiraGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBFDFC"/><stop offset="1" stop-color="#DCEBF2"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<nav>
+  <div class="logo">Trilha<span>ativa</span></div>
+  <button class="creditos-badge" onclick="trocarAba('creditos')">
+    🍃 <span class="num" id="navSaldo">120</span> créditos
+  </button>
+</nav>
+
+<!-- ===================== EXPLORAR ===================== -->
+<div class="view ativa" id="view-explorar">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-cena" id="heroCena"></div>
+    <img class="hero-foto" src="hero.jpg" alt="Paisagem de Visconde de Mauá" onerror="this.remove()">
+    <div class="hero-overlay"></div>
+    <div class="neblina"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Visconde de Mauá · Serra da Mantiqueira</p>
+      <h1 class="hero-titulo">Descubra<br>a <em>natureza</em><br>em movimento</h1>
+      <p class="hero-sub">Yoga na cachoeira, trilhas guiadas, dança, massagem e muito mais — com um único saldo de créditos.</p>
+      <div class="hero-busca">
+        <input type="text" id="campoBusca" placeholder="Buscar atividade ou professor..." oninput="onBusca(this.value)">
+        <button class="btn-buscar" onclick="document.getElementById('grid').scrollIntoView({behavior:'smooth'})">Buscar</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="filtros" id="filtros"></div>
+
+  <section class="secao">
+    <div class="secao-header">
+      <h2 class="secao-titulo" id="tituloLista">Em destaque hoje</h2>
+      <span class="secao-contagem" id="contagem"></span>
+    </div>
+    <p class="secao-sub" id="subLista"></p>
+    <div class="aulas-grid" id="grid"></div>
+  </section>
+</div>
+
+<!-- ===================== RESERVAS ===================== -->
+<div class="view" id="view-reservas">
+  <section class="secao">
+    <div class="secao-header">
+      <h2 class="secao-titulo">Minhas reservas</h2>
+      <span class="secao-contagem" id="contReservas"></span>
+    </div>
+    <p class="secao-sub">Suas atividades confirmadas. Cancele para ter os créditos de volta.</p>
+    <div id="listaReservas"></div>
+  </section>
+</div>
+
+<!-- ===================== CRÉDITOS ===================== -->
+<div class="view" id="view-creditos">
+  <section class="secao">
+    <div class="secao-header">
+      <h2 class="secao-titulo">Comprar créditos</h2>
+      <span class="secao-contagem">Saldo: <span id="creditosSaldo">120</span></span>
+    </div>
+    <p class="creditos-intro">1 crédito = R$ 1,00. Cada atividade custa em créditos o valor proporcional ao preço real. Você economiza ao comprar pacotes maiores.</p>
+    <div class="creditos-grid" id="planosGrid"></div>
+
+    <div class="nota-turista">
+      <div class="nota-icone">🏕️</div>
+      <div class="nota-texto">
+        <h3>Aqui de passagem?</h3>
+        <p>Créditos avulsos não expiram em 30 dias — você compra e usa quando quiser, sem mensalidade. Perfeito pra quem vem passar uma semana na serra.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Trilha<em>ativa</em> · Visconde de Mauá, RJ · Atividades locais, professores reais 🌿
+  </footer>
+</div>
+
+<!-- BARRA INFERIOR -->
+<div class="tabbar">
+  <button class="tab-btn ativo" id="tab-explorar" onclick="trocarAba('explorar')">
+    <span class="icone">🍃</span> Explorar
+  </button>
+  <button class="tab-btn" id="tab-reservas" onclick="trocarAba('reservas')">
+    <span class="icone">🎟️</span> Reservas
+    <span class="contador" id="badgeReservas" style="display:none">0</span>
+  </button>
+  <button class="tab-btn" id="tab-creditos" onclick="trocarAba('creditos')">
+    <span class="icone">💳</span> Créditos
+  </button>
+</div>
+
+<!-- MODAL RESERVA -->
+<div class="modal-overlay" id="modalOverlay" onclick="fecharModal(event)">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h2 class="modal-titulo" id="modalTitulo">Reservar aula</h2>
+    <p class="modal-sub">Confirme sua reserva abaixo. Os créditos são debitados do seu saldo.</p>
+
+    <div class="modal-aula-info">
+      <div>
+        <div class="modal-aula-nome" id="modalAulaNome">—</div>
+        <div class="modal-aula-detalhe" id="modalAulaDetalhe">—</div>
+      </div>
+      <div class="modal-creditos-uso" id="modalCreditosUso">— crd</div>
+    </div>
+
+    <div class="saldo-atual">
+      <div class="saldo-label">Seu saldo atual</div>
+      <div>
+        <div class="saldo-valor" id="saldoAtual">120 créditos</div>
+        <div class="saldo-apos" id="saldoApos">Após reserva: — créditos</div>
+      </div>
+    </div>
+
+    <button class="btn-confirmar" id="btnConfirmar" onclick="confirmarReserva()">Confirmar reserva</button>
+    <button class="btn-cancelar" onclick="fecharModalBtn()">Cancelar</button>
+  </div>
+</div>
+
+<button class="instalar-pill" id="instalarPill" onclick="onInstalar()">⬇️ Instalar app</button>
+
+<!-- MODAL INSTALAR (iOS) -->
+<div class="modal-overlay" id="modalInstalar" onclick="if(event.target===this) this.classList.remove('aberto')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h2 class="modal-titulo">Instalar na tela inicial</h2>
+    <p class="modal-sub">No iPhone e iPad, a instalação é feita pelo Safari em 3 toques:</p>
+    <div class="passos-instalar">
+      1. Toque em <strong>Compartilhar</strong> (o quadrado com a seta pra cima, na barra do Safari).<br>
+      2. Escolha <strong>Adicionar à Tela de Início</strong>.<br>
+      3. Toque em <strong>Adicionar</strong> — o ícone da Trilhaativa aparece junto dos seus apps.
+    </div>
+    <button class="btn-cancelar" onclick="document.getElementById('modalInstalar').classList.remove('aberto')">Entendi</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+  /* ============ DADOS ============ */
+  const ATIVIDADES = [
+    { id:1,  cat:'yoga',      cats:['yoga'],              nome:'Yoga ao Amanhecer',        prof:'Fernanda Lima', emoji:'🧘‍♀️', tempo:'60 min', vagas:8,  crd:40, local:'7h · 60 min · Mirante do Vale',            badge:'Popular',  badgeTipo:'popular' },
+    { id:2,  cat:'trilha',    cats:['trilha'],            nome:'Trilha Véu de Noiva',      prof:'Rafael Souza',  emoji:'🥾', tempo:'3h',     vagas:6,  crd:55, local:'8h · 3h · Saída da Vila',                  badge:'Guiada' },
+    { id:3,  cat:'massagem',  cats:['massagem'],          nome:'Massagem c/ Pedras Quentes',prof:'Carla Mendes', emoji:'💆', tempo:'50 min', vagas:1,  crd:80, local:'Qualquer horário · 50 min · Espaço Terapia' },
+    { id:4,  cat:'danca',     cats:['danca'],             nome:'Forró na Varanda',         prof:'André & Julia', emoji:'💃', tempo:'90 min', vagas:12, crd:35, local:'19h · 90 min · Espaço Cultural',           badge:'Noite',    badgeTipo:'popular' },
+    { id:5,  cat:'natacao',   cats:['natacao'],           nome:'Natação no Rio',           prof:'Pedro Alves',   emoji:'🏊', tempo:'45 min', vagas:5,  crd:45, local:'10h · 45 min · Rio Preto' },
+    { id:6,  cat:'cachoeira', cats:['cachoeira','yoga'],  nome:'Yoga na Cachoeira',        prof:'Fernanda Lima', emoji:'🌊', tempo:'75 min', vagas:4,  crd:60, local:'9h · 75 min · Cachoeira dos Frades',       badge:'Especial' },
+    { id:7,  cat:'trilha',    cats:['trilha'],            nome:'Trilha da Pedra Selada',   prof:'Rafael Souza',  emoji:'⛰️', tempo:'5h',     vagas:4,  crd:75, local:'7h · 5h · Maromba',                        badge:'Avançada' },
+    { id:8,  cat:'yoga',      cats:['yoga'],              nome:'Alongamento na Mata',      prof:'Fernanda Lima', emoji:'🌿', tempo:'45 min', vagas:10, crd:30, local:'17h · 45 min · Bosque do Sossego' },
+    { id:9,  cat:'cachoeira', cats:['cachoeira'],         nome:'Banho de Cachoeira Guiado',prof:'Pedro Alves',   emoji:'💦', tempo:'2h',     vagas:8,  crd:50, local:'11h · 2h · Cachoeira do Escorrega' },
+    { id:10, cat:'danca',     cats:['danca'],             nome:'Zumba na Praça',           prof:'André & Julia', emoji:'🎶', tempo:'60 min', vagas:15, crd:30, local:'18h · 60 min · Praça Central',             badge:'Noite',    badgeTipo:'popular' },
+    { id:11, cat:'massagem',  cats:['massagem'],          nome:'Massagem Relaxante',       prof:'Carla Mendes',  emoji:'🤲', tempo:'60 min', vagas:2,  crd:70, local:'Qualquer horário · 60 min · Espaço Terapia' },
+    { id:12, cat:'natacao',   cats:['natacao'],           nome:'Hidroginástica no Rio',    prof:'Pedro Alves',   emoji:'🏊‍♀️', tempo:'45 min', vagas:6,  crd:40, local:'9h · 45 min · Rio Preto' }
+  ];
+
+  const CATEGORIAS = [
+    { chave:'todas',     rotulo:'Todas' },
+    { chave:'yoga',      rotulo:'🧘 Yoga' },
+    { chave:'trilha',    rotulo:'🥾 Trilha' },
+    { chave:'massagem',  rotulo:'💆 Massagem' },
+    { chave:'danca',     rotulo:'💃 Dança' },
+    { chave:'natacao',   rotulo:'🏊 Natação' },
+    { chave:'cachoeira', rotulo:'🌊 Cachoeira' }
+  ];
+
+  const ROTULO_CAT = { yoga:'Yoga', trilha:'Trilha', massagem:'Massagem', danca:'Dança', natacao:'Natação', cachoeira:'Cachoeira · Natureza' };
+
+  const PLANOS = [
+    { crd:50,  preco:50,  detalhe:'R$ 1,00 por crédito',                    label:'créditos',                exemplos:['1 aula de yoga','1 forró + alguns a mais'], botao:'Comprar' },
+    { crd:120, preco:108, detalhe:'R$ 0,90 por crédito · economia de 10%',  label:'créditos',                exemplos:['2 trilhas guiadas','1 massagem + yoga','3 aulas de dança'], botao:'Comprar', destaque:true, popular:'Mais escolhido' },
+    { crd:250, preco:212, detalhe:'R$ 0,85 por crédito · economia de 15%',  label:'créditos',                exemplos:['Uma semana completa','Misture à vontade'], botao:'Comprar' },
+    { crd:500, preco:375, detalhe:'R$ 0,75 por crédito · economia de 25%',  label:'créditos · assinante mensal', exemplos:['Para moradores','Renova todo mês'], botao:'Assinar' }
+  ];
+
+  /* ============ ESTADO ============ */
+  let estado = { saldo:120, reservas:[], filtro:'todas', busca:'', modalId:null };
+
+  /* ============ PERSISTÊNCIA ============ */
+  const CHAVE = 'trilhaativa:estado';
+  function salvar() {
+    try {
+      localStorage.setItem(CHAVE, JSON.stringify({ saldo:estado.saldo, reservas:estado.reservas }));
+    } catch(e) { /* sem storage: mantém em memória durante a sessão */ }
+  }
+  function carregar() {
+    try {
+      const bruto = localStorage.getItem(CHAVE);
+      if (bruto) {
+        const d = JSON.parse(bruto);
+        estado.saldo = typeof d.saldo === 'number' ? d.saldo : 120;
+        estado.reservas = Array.isArray(d.reservas) ? d.reservas : [];
+      }
+    } catch(e) { /* primeira vez ou sem storage */ }
+  }
+
+  /* ============ CENAS ILUSTRADAS ============ */
+  // Araucária estilizada (silhueta candelabro típica da Mantiqueira)
+  function arauc(x, base, h, cor) {
+    cor = cor || '#20401f';
+    const t = base - h;
+    return `<line x1="${x}" y1="${base}" x2="${x}" y2="${(t+h*0.16).toFixed(1)}" stroke="${cor}" stroke-width="${(h*0.05).toFixed(1)}"/>`
+      + `<ellipse cx="${x}" cy="${t.toFixed(1)}" rx="${(h*0.30).toFixed(1)}" ry="${(h*0.10).toFixed(1)}" fill="${cor}"/>`
+      + `<ellipse cx="${x}" cy="${(t+h*0.24).toFixed(1)}" rx="${(h*0.22).toFixed(1)}" ry="${(h*0.08).toFixed(1)}" fill="${cor}"/>`
+      + `<ellipse cx="${x}" cy="${(t+h*0.46).toFixed(1)}" rx="${(h*0.15).toFixed(1)}" ry="${(h*0.06).toFixed(1)}" fill="${cor}"/>`;
+  }
+  function svgCard(inner) {
+    return `<svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+  }
+
+  function cenaCachoeira() { // Cachoeira do Escorrega
+    return svgCard(`
+      <rect width="320" height="160" fill="url(#skyDia)"/>
+      <path d="M0,86 Q70,58 140,78 T320,74 L320,160 0,160Z" fill="#7A9E7E"/>
+      <path d="M96,58 L200,58 L232,132 L86,132 Z" fill="#7d7266"/>
+      <path d="M120,62 L176,62 L200,130 L108,130 Z" fill="url(#cachoeiraGrad)"/>
+      <path d="M132,64 L146,64 L138,128" stroke="#fff" stroke-width="2" fill="none" opacity="0.7"/>
+      <path d="M156,64 L168,64 L176,128" stroke="#fff" stroke-width="2" fill="none" opacity="0.7"/>
+      <rect x="0" y="130" width="320" height="30" fill="url(#aguaGrad)"/>
+      <ellipse cx="150" cy="134" rx="62" ry="6" fill="#fff" opacity="0.25"/>
+      ${arauc(38,132,70)}${arauc(285,128,84)}`);
+  }
+  function cenaTrilha() { // Pico da Pedra Selada + trilha
+    return svgCard(`
+      <rect width="320" height="160" fill="url(#skyDia)"/>
+      <path d="M0,120 Q40,72 92,112 L92,160 0,160Z" fill="#4A7C59"/>
+      <path d="M150,122 L212,32 L252,122 Z" fill="#3D5E45"/>
+      <path d="M200,50 L212,32 L226,52 L212,60 Z" fill="#9AA0A0"/>
+      <path d="M0,160 L0,124 Q120,102 200,132 Q280,152 320,120 L320,160Z" fill="#2D4A35"/>
+      <path d="M50,160 Q96,132 150,140 Q206,148 244,120" stroke="#E8DFD0" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.85"/>
+      ${arauc(286,150,66)}${arauc(30,150,58)}`);
+  }
+  function cenaRio() { // Rio Preto
+    return svgCard(`
+      <rect width="320" height="160" fill="url(#skyDia)"/>
+      <path d="M0,80 Q80,54 160,74 T320,70 L320,160 0,160Z" fill="#4A7C59"/>
+      <path d="M116,70 Q150,104 120,134 L172,134 Q152,104 188,70 Z" fill="url(#aguaGrad)"/>
+      <ellipse cx="150" cy="122" rx="9" ry="4" fill="#8f9691"/>
+      <ellipse cx="131" cy="110" rx="6" ry="3" fill="#a7ada6"/>
+      <ellipse cx="171" cy="100" rx="7" ry="3" fill="#9aa19a"/>
+      <path d="M0,134 L116,134 Q150,104 120,134 Z" fill="#2D4A35"/>
+      <path d="M188,70 Q152,104 172,134 L320,134 320,160 0,160 0,134 Z" fill="#2D4A35"/>
+      ${arauc(40,134,64)}${arauc(280,134,74)}`);
+  }
+  function cenaAmanhecer() { // Yoga ao amanhecer
+    return svgCard(`
+      <rect width="320" height="160" fill="url(#skyAmanhecer)"/>
+      <circle cx="232" cy="50" r="38" fill="#F3CF93" opacity="0.28"/>
+      <circle cx="232" cy="50" r="25" fill="#F3CF93"/>
+      <path d="M0,96 Q70,70 150,90 T320,86 L320,160 0,160Z" fill="#7A9E7E"/>
+      <rect x="0" y="102" width="320" height="12" fill="#FAFAF7" opacity="0.4"/>
+      <path d="M0,118 Q90,96 180,114 T320,116 L320,160 0,160Z" fill="#4A7C59"/>
+      ${arauc(46,118,60)}${arauc(276,116,72)}`);
+  }
+  function cenaNoite() { // Vila à noite
+    return svgCard(`
+      <rect width="320" height="160" fill="url(#skyNoite)"/>
+      <circle cx="252" cy="44" r="17" fill="#EAE6D2" opacity="0.9"/>
+      <path d="M0,104 Q80,84 160,102 T320,100 L320,160 0,160Z" fill="#243a2b"/>
+      <rect x="118" y="116" width="26" height="18" fill="#33291f"/>
+      <path d="M115,116 L131,104 L147,116 Z" fill="#4a3a2a"/>
+      <rect x="124" y="122" width="6" height="6" fill="#F4C56B"/>
+      <rect x="150" y="119" width="22" height="15" fill="#33291f"/>
+      <path d="M147,119 L161,109 L175,119 Z" fill="#4a3a2a"/>
+      <rect x="155" y="123" width="5" height="6" fill="#F4C56B"/>
+      <path d="M40,94 Q160,80 280,94" stroke="#7A9E7E" stroke-width="1" fill="none" opacity="0.4"/>
+      ${[60,100,140,180,220,260].map((x,i)=>`<circle cx="${x}" cy="${(88+Math.sin(i*1.3)*4).toFixed(1)}" r="2" fill="#F4C56B"/>`).join('')}
+      <path d="M0,124 Q90,108 180,124 T320,122 L320,160 0,160Z" fill="#1C2B20"/>
+      ${arauc(292,134,60)}`);
+  }
+  function cenaBosque() { // Massagem — refúgio na mata
+    return svgCard(`
+      <rect width="320" height="160" fill="url(#skyDia)"/>
+      <path d="M0,92 Q70,66 150,86 T320,82 L320,160 0,160Z" fill="#7A9E7E"/>
+      <path d="M0,116 Q90,96 180,114 T320,114 L320,160 0,160Z" fill="#4A7C59"/>
+      <rect x="132" y="112" width="40" height="24" fill="#6b5340"/>
+      <path d="M126,112 L152,94 L178,112 Z" fill="#4a3a2a"/>
+      <rect x="146" y="120" width="12" height="16" fill="#F4C56B"/>
+      ${arauc(34,150,66)}${arauc(70,150,54)}${arauc(250,150,58)}${arauc(292,150,72)}`);
+  }
+  function cenaSVG(cat) {
+    return ({ cachoeira:cenaCachoeira, trilha:cenaTrilha, natacao:cenaRio,
+              yoga:cenaAmanhecer, danca:cenaNoite, massagem:cenaBosque }[cat] || cenaAmanhecer)();
+  }
+  function cenaHero() { // Serra ao entardecer, silhuetas de araucária
+    return `<svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,250 Q120,190 260,230 T520,210 T800,236 L800,420 0,420Z" fill="rgba(60,94,69,0.5)"/>
+      <path d="M0,300 Q160,250 320,286 T640,282 T800,300 L800,420 0,420Z" fill="rgba(35,70,45,0.7)"/>
+      <path d="M0,352 Q200,312 400,346 T800,352 L800,420 0,420Z" fill="rgba(20,40,31,0.92)"/>
+      ${arauc(700,360,155,'#16301a')}${arauc(752,360,120,'#16301a')}${arauc(56,360,120,'#16301a')}
+    </svg>`;
+  }
+
+  /* ============ RENDER ============ */
+  function renderFiltros() {
+    document.getElementById('filtros').innerHTML = CATEGORIAS.map(c =>
+      `<button class="filtro-tag ${estado.filtro===c.chave?'ativo':''}" onclick="onFiltro('${c.chave}')">${c.rotulo}</button>`
+    ).join('');
+  }
+
+  function atividadesVisiveis() {
+    const b = estado.busca.trim().toLowerCase();
+    return ATIVIDADES.filter(a => {
+      const okCat = estado.filtro==='todas' || a.cats.includes(estado.filtro);
+      const okBusca = !b || a.nome.toLowerCase().includes(b) || a.prof.toLowerCase().includes(b) || (ROTULO_CAT[a.cat]||'').toLowerCase().includes(b);
+      return okCat && okBusca;
+    });
+  }
+
+  function renderGrid() {
+    const lista = atividadesVisiveis();
+    const grid = document.getElementById('grid');
+    const cat = CATEGORIAS.find(c => c.chave===estado.filtro);
+
+    // título + contagem
+    document.getElementById('tituloLista').textContent =
+      estado.busca ? 'Resultados da busca' : (estado.filtro==='todas' ? 'Todas as atividades' : cat.rotulo.replace(/^[^\s]+\s/,''));
+    document.getElementById('contagem').textContent =
+      lista.length + (lista.length===1 ? ' atividade' : ' atividades');
+    document.getElementById('subLista').textContent =
+      estado.busca ? `Buscando por "${estado.busca}"` : 'Toque em uma atividade para reservar.';
+
+    if (lista.length === 0) {
+      grid.style.display = 'block';
+      grid.innerHTML = `
+        <div class="vazio">
+          <div class="vazio-icone">🌫️</div>
+          <h3>Nada por aqui</h3>
+          <p>Nenhuma atividade combina com esse filtro ou busca. Que tal ver todas?</p>
+          <button onclick="limparBusca()">Ver todas as atividades</button>
+        </div>`;
+      return;
+    }
+
+    grid.style.display = 'grid';
+    grid.innerHTML = lista.map(a => `
+      <div class="aula-card" onclick="abrirModal(${a.id})">
+        <div class="aula-img aula-img-${a.cat}">
+          <div class="cena">${cenaSVG(a.cat)}</div>
+          ${a.foto ? `<img class="cena-foto" src="${a.foto}" alt="" onerror="this.remove()">` : ''}
+          <span class="chip-emoji">${a.emoji}</span>
+          ${a.badge ? `<span class="aula-badge ${a.badgeTipo||''}">${a.badge}</span>` : ''}
+        </div>
+        <div class="aula-info">
+          <p class="aula-categoria">${ROTULO_CAT[a.cat]}</p>
+          <h3 class="aula-nome">${a.nome}</h3>
+          <p class="aula-professor">com ${a.prof}</p>
+          <div class="aula-footer">
+            <div class="aula-detalhes">
+              <span class="detalhe">🕐 ${a.tempo}</span>
+              <span class="detalhe">👤 ${a.vagas} ${a.vagas===1?'vaga':'vagas'}</span>
+            </div>
+            <div class="aula-creditos">
+              <span class="creditos-valor">${a.crd}</span>
+              <span class="creditos-label">crd</span>
+            </div>
+          </div>
+        </div>
+      </div>`).join('');
+  }
+
+  function renderReservas() {
+    const lista = document.getElementById('listaReservas');
+    document.getElementById('contReservas').textContent =
+      estado.reservas.length + (estado.reservas.length===1 ? ' reserva' : ' reservas');
+
+    if (estado.reservas.length === 0) {
+      lista.innerHTML = `
+        <div class="vazio">
+          <div class="vazio-icone">🎒</div>
+          <h3>Nenhuma reserva ainda</h3>
+          <p>Explore as atividades da serra e reserve a primeira com seus créditos.</p>
+          <button onclick="trocarAba('explorar')">Explorar atividades</button>
+        </div>`;
+    } else {
+      lista.innerHTML = estado.reservas.map((r, i) => {
+        const a = ATIVIDADES.find(x => x.id === r.id) || {};
+        return `
+        <div class="reserva-card">
+          <div class="reserva-emoji aula-img-${a.cat||'yoga'}">${a.emoji||'🌿'}</div>
+          <div class="reserva-corpo">
+            <div class="reserva-nome">${r.nome}</div>
+            <div class="reserva-detalhe">com ${r.prof}<br>${r.local}</div>
+            <span class="reserva-tag">${r.crd} créditos</span>
+          </div>
+          <button class="btn-cancelar-reserva" onclick="cancelarReserva(${i})">Cancelar</button>
+        </div>`;
+      }).join('');
+    }
+
+    const badge = document.getElementById('badgeReservas');
+    if (estado.reservas.length > 0) { badge.style.display='flex'; badge.textContent = estado.reservas.length; }
+    else badge.style.display = 'none';
+  }
+
+  function renderPlanos() {
+    document.getElementById('planosGrid').innerHTML = PLANOS.map((p, i) => `
+      <div class="credito-plano ${p.destaque?'destaque':''}">
+        ${p.popular ? `<div class="plano-popular">${p.popular}</div>` : ''}
+        <div class="plano-creditos">${p.crd}</div>
+        <p class="plano-creditos-label">${p.label}</p>
+        <div class="plano-exemplos">
+          ${p.exemplos.map(e => `<div class="plano-exemplo-item">${e}</div>`).join('')}
+        </div>
+        <div class="plano-preco">R$ ${p.preco}</div>
+        <p class="plano-preco-detalhe">${p.detalhe}</p>
+        <button class="btn-comprar" onclick="comprar(${i})">${p.botao}</button>
+      </div>`).join('');
+  }
+
+  function renderSaldo() {
+    document.getElementById('navSaldo').textContent = estado.saldo;
+    const cs = document.getElementById('creditosSaldo'); if (cs) cs.textContent = estado.saldo;
+  }
+
+  /* ============ AÇÕES ============ */
+  function onFiltro(chave) { estado.filtro = chave; renderFiltros(); renderGrid(); }
+  function onBusca(v) { estado.busca = v; renderGrid(); }
+  function limparBusca() {
+    estado.busca = ''; estado.filtro = 'todas';
+    const campo = document.getElementById('campoBusca'); if (campo) campo.value='';
+    renderFiltros(); renderGrid();
+  }
+
+  function trocarAba(aba) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('ativa'));
+    document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('ativo'));
+    document.getElementById('view-'+aba).classList.add('ativa');
+    document.getElementById('tab-'+aba).classList.add('ativo');
+    window.scrollTo({ top:0, behavior:'smooth' });
+  }
+
+  function abrirModal(id) {
+    const a = ATIVIDADES.find(x => x.id === id);
+    if (!a) return;
+    estado.modalId = id;
+    document.getElementById('modalTitulo').textContent = 'Reservar ' + a.nome;
+    document.getElementById('modalAulaNome').textContent = a.nome;
+    document.getElementById('modalAulaDetalhe').textContent = 'com ' + a.prof + ' · ' + a.local;
+    document.getElementById('modalCreditosUso').textContent = a.crd + ' crd';
+    document.getElementById('saldoAtual').textContent = estado.saldo + ' créditos';
+
+    const restante = estado.saldo - a.crd;
+    const apos = document.getElementById('saldoApos');
+    const btn = document.getElementById('btnConfirmar');
+    if (restante < 0) {
+      apos.textContent = 'Saldo insuficiente — faltam ' + Math.abs(restante) + ' créditos';
+      apos.classList.add('insuficiente');
+      btn.disabled = true;
+      btn.textContent = 'Saldo insuficiente';
+    } else {
+      apos.textContent = 'Após reserva: ' + restante + ' créditos';
+      apos.classList.remove('insuficiente');
+      btn.disabled = false;
+      btn.textContent = 'Confirmar reserva';
+    }
+    document.getElementById('modalOverlay').classList.add('aberto');
+  }
+
+  function fecharModal(e) {
+    if (e.target === document.getElementById('modalOverlay')) fecharModalBtn();
+  }
+  function fecharModalBtn() { document.getElementById('modalOverlay').classList.remove('aberto'); }
+
+  function confirmarReserva() {
+    const a = ATIVIDADES.find(x => x.id === estado.modalId);
+    if (!a) return;
+    if (estado.saldo < a.crd) { toast('Saldo insuficiente 🍂'); return; }
+    estado.saldo -= a.crd;
+    estado.reservas.push({ id:a.id, nome:a.nome, prof:a.prof, local:a.local, crd:a.crd, quando:Date.now() });
+    salvar();
+    renderSaldo(); renderReservas();
+    fecharModalBtn();
+    toast('✅ ' + a.nome + ' reservada!');
+  }
+
+  function cancelarReserva(indice) {
+    const r = estado.reservas[indice];
+    if (!r) return;
+    estado.saldo += r.crd;
+    estado.reservas.splice(indice, 1);
+    salvar();
+    renderSaldo(); renderReservas();
+    toast('Reserva cancelada · +' + r.crd + ' créditos 🍃');
+  }
+
+  function comprar(i) {
+    const p = PLANOS[i];
+    estado.saldo += p.crd;
+    salvar();
+    renderSaldo();
+    toast('+' + p.crd + ' créditos adicionados 🌿');
+  }
+
+  /* ============ TOAST ============ */
+  let toastTimer;
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('mostra');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('mostra'), 2600);
+  }
+
+  /* ============ INSTALAÇÃO (PWA) ============ */
+  let promptInstalar = null;
+  function ehIOS() { return /iphone|ipad|ipod/i.test(navigator.userAgent); }
+  function jaInstalado() {
+    return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  }
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    promptInstalar = e;
+    if (!jaInstalado()) document.getElementById('instalarPill').classList.add('mostra');
+  });
+  window.addEventListener('appinstalled', () => {
+    document.getElementById('instalarPill').classList.remove('mostra');
+    toast('App instalado 🌿');
+  });
+  function onInstalar() {
+    if (promptInstalar) {
+      promptInstalar.prompt();
+      promptInstalar.userChoice.finally(() => {
+        promptInstalar = null;
+        document.getElementById('instalarPill').classList.remove('mostra');
+      });
+    } else {
+      document.getElementById('modalInstalar').classList.add('aberto');
+    }
+  }
+
+  /* Service Worker: faz o app abrir offline */
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
+
+  /* ============ INÍCIO ============ */
+  function iniciar() {
+    carregar();
+    document.getElementById('heroCena').innerHTML = cenaHero();
+    renderFiltros();
+    renderGrid();
+    renderReservas();
+    renderPlanos();
+    renderSaldo();
+    // iOS não dispara beforeinstallprompt: mostramos o botão com instruções
+    if (ehIOS() && !jaInstalado()) {
+      document.getElementById('instalarPill').classList.add('mostra');
+    }
+  }
+  iniciar();
+</script>
+
+</body>
+</html>
